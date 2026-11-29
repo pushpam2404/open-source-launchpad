@@ -91,6 +91,7 @@
 
     var countEl = document.getElementById("glossary-count");
     var searchEl = document.getElementById("glossary-search");
+    var clearEl = document.getElementById("glossary-clear");
     var everything = [];
 
     fetch(DATA_URL)
@@ -126,16 +127,39 @@
           "</li>";
       });
 
+    function applyFilter() {
+      if (!searchEl) return;
+      var query = searchEl.value.trim().toLowerCase();
+      if (clearEl) {
+        clearEl.hidden = searchEl.value.length === 0;
+      }
+      render(
+        everything.filter(function (item) {
+          return matches(item, query);
+        }),
+        listEl,
+        countEl
+      );
+    }
+
     if (searchEl) {
-      searchEl.addEventListener("input", function () {
-        var query = searchEl.value.trim().toLowerCase();
-        render(
-          everything.filter(function (item) {
-            return matches(item, query);
-          }),
-          listEl,
-          countEl
-        );
+      searchEl.addEventListener("input", applyFilter);
+      searchEl.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchEl.value) {
+          searchEl.value = "";
+          applyFilter();
+          e.preventDefault();
+        }
+      });
+    }
+
+    if (clearEl) {
+      clearEl.addEventListener("click", function () {
+        if (searchEl) {
+          searchEl.value = "";
+          applyFilter();
+          searchEl.focus();
+        }
       });
     }
   });
