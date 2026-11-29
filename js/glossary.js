@@ -38,7 +38,8 @@
     var short = escapeHtml(item.short || "");
     var full = escapeHtml(item.full || "");
 
-    var html = '<article class="glossary-entry" id="' + id + '">';
+    var firstLetter = rawTerm.charAt(0).toUpperCase();
+    var html = '<article class="glossary-entry" id="' + id + '" data-letter="' + escapeHtml(firstLetter) + '" tabindex="-1">';
     html += '<h3 class="glossary-entry__term">';
     html += '<a class="glossary-entry__anchor" href="#' + id + '" aria-label="Link to definition of ' + term + '">#</a> ';
     html += term + "</h3>";
@@ -58,7 +59,7 @@
     return html;
   }
 
-  function render(items, listEl, countEl) {
+  function render(items, listEl, countEl, stripEl) {
     if (!items.length) {
       listEl.innerHTML =
         '<li class="wall-empty">No terms match that search.</li>';
@@ -74,6 +75,8 @@
       countEl.textContent =
         items.length + (items.length === 1 ? " term" : " terms");
     }
+
+    buildAZStrip(stripEl, items);
   }
 
   function matches(item, query) {
@@ -85,6 +88,44 @@
     return haystack.indexOf(query) !== -1;
   }
 
+  var ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+  /**
+   * Build or refresh the A–Z strip.
+   * Letters with matching terms get an active button; others are disabled.
+   */
+  function buildAZStrip(stripEl, visibleItems) {
+    if (!stripEl) return;
+
+    var present = {};
+    visibleItems.forEach(function (item) {
+      var first = String(item.term || "").charAt(0).toUpperCase();
+      if (first) present[first] = true;
+    });
+
+    stripEl.innerHTML = ALPHABET.map(function (letter) {
+      var has = !!present[letter];
+      return '<button type="button" class="az-letter' +
+        (has ? "" : " az-letter--disabled") +
+        '" data-letter="' + letter + '"' +
+        (has ? ' aria-label="Jump to ' + letter + '"' : ' aria-label="No terms starting with ' + letter + '" aria-disabled="true" tabindex="-1"') +
+        ">" + letter + "</button>";
+    }).join("");
+  }
+
+  /**
+   * Scroll to the first glossary entry whose term starts with the given letter.
+   */
+  function scrollToLetter(letter) {
+    var target = document.querySelector(
+      '.glossary-entry[data-letter="' + letter + '"]'
+    );
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.focus({ preventScroll: true });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var listEl = document.getElementById("glossary");
     if (!listEl) return;
@@ -92,6 +133,7 @@
     var countEl = document.getElementById("glossary-count");
     var searchEl = document.getElementById("glossary-search");
     var clearEl = document.getElementById("glossary-clear");
+    var stripEl = document.getElementById("az-strip");
     var everything = [];
 
     // Separate immediate visual count update from screen reader announcement.
@@ -138,7 +180,7 @@
         everything.sort(function (a, b) {
           return String(a.term).localeCompare(String(b.term));
         });
-        render(everything, listEl, countEl);
+        render(everything, listEl, countEl, stripEl);
         announceCount(everything.length, true);
         if (window.location.hash) {
           try {
@@ -171,7 +213,7 @@
       var filtered = everything.filter(function (item) {
         return matches(item, query);
       });
-      render(filtered, listEl, countEl);
+      render(filtered, listEl, countEl, stripEl);
       announceCount(filtered.length, immediate);
     }
 
@@ -195,6 +237,14 @@
           applyFilter(true);
           searchEl.focus();
         }
+      });
+    }
+
+    if (stripEl) {
+      stripEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".az-letter");
+        if (!btn || btn.classList.contains("az-letter--disabled")) return;
+        scrollToLetter(btn.getAttribute("data-letter"));
       });
     }
   });
