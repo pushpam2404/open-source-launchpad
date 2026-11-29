@@ -510,6 +510,61 @@
   color: var(--c-link-hover);
 }
 
+/* --- A–Z index strip --- */
+
+.az-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-bottom: var(--s-4);
+  padding: var(--s-2) 0;
+}
+
+.az-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: var(--s-1);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.az-letter:hover {
+  background: var(--c-surface-2);
+  border-color: var(--c-accent);
+}
+
+.az-letter:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.az-letter--disabled {
+  color: var(--c-text-muted);
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .az-letter {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 0.75rem;
+  }
+}
+
 /* ---------------------------------------------------------------------------
    FAQ
    Built on <details>/<summary> rather than a custom widget, so keyboard and
