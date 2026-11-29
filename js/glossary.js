@@ -46,6 +46,14 @@
     if (full) {
       html += '<p class="glossary-entry__full">' + full + "</p>";
     }
+    if (Array.isArray(item.seeAlso) && item.seeAlso.length > 0) {
+      var links = item.seeAlso.map(function (rel) {
+        var relTerm = escapeHtml(rel);
+        var relId = idFor(rel);
+        return '<a href="#' + relId + '">' + relTerm + "</a>";
+      }).join(", ");
+      html += '<p class="glossary-entry__see-also"><span class="glossary-entry__see-also-label">See also:</span> ' + links + "</p>";
+    }
     html += "</article>";
     return html;
   }
@@ -70,7 +78,8 @@
 
   function matches(item, query) {
     if (!query) return true;
-    var haystack = [item.term, item.short, item.full]
+    var seeAlso = Array.isArray(item.seeAlso) ? item.seeAlso.join(" ") : "";
+    var haystack = [item.term, item.short, item.full, seeAlso]
       .join(" ")
       .toLowerCase();
     return haystack.indexOf(query) !== -1;
