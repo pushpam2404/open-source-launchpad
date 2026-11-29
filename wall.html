@@ -52,9 +52,12 @@
 
   <div class="wall-controls">
     <label class="visually-hidden" for="wall-search">Search contributors</label>
-    <input class="wall-search" id="wall-search" type="search"
-           placeholder="Search by name, handle, or interest…"
-           autocomplete="off">
+    <div class="wall-search-wrap">
+      <input class="wall-search" id="wall-search" type="search"
+             placeholder="Search by name, handle, or interest…"
+             autocomplete="off">
+      <button type="button" class="wall-search-clear" id="wall-clear" aria-label="Clear search" hidden><span aria-hidden="true">&times;</span></button>
+    </div>
     <span class="wall-count" id="wall-count" aria-live="polite">Loading…</span>
   </div>
 

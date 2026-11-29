@@ -102,6 +102,7 @@
 
     var countEl = document.getElementById("wall-count");
     var searchEl = document.getElementById("wall-search");
+    var clearEl = document.getElementById("wall-clear");
     var everyone = [];
 
     fetch(INDEX_URL)
@@ -126,16 +127,39 @@
           "</li>";
       });
 
+    function applyFilter() {
+      if (!searchEl) return;
+      var query = searchEl.value.trim().toLowerCase();
+      if (clearEl) {
+        clearEl.hidden = searchEl.value.length === 0;
+      }
+      render(
+        everyone.filter(function (person) {
+          return matches(person, query);
+        }),
+        listEl,
+        countEl
+      );
+    }
+
     if (searchEl) {
-      searchEl.addEventListener("input", function () {
-        var query = searchEl.value.trim().toLowerCase();
-        render(
-          everyone.filter(function (person) {
-            return matches(person, query);
-          }),
-          listEl,
-          countEl
-        );
+      searchEl.addEventListener("input", applyFilter);
+      searchEl.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchEl.value) {
+          searchEl.value = "";
+          applyFilter();
+          e.preventDefault();
+        }
+      });
+    }
+
+    if (clearEl) {
+      clearEl.addEventListener("click", function () {
+        if (searchEl) {
+          searchEl.value = "";
+          applyFilter();
+          searchEl.focus();
+        }
       });
     }
   });
