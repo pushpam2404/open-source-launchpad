@@ -94,5 +94,17 @@
     "short": "Combining several smaller commits into one clean commit before merging.",
     "full": "When you are fixing typos or responding to review comments, you might end up with many small commits like 'fix typo' or 'update tests'. Squashing rolls all those changes into a single tidy commit so the project's history stays neat and easy to follow.",
     "seeAlso": ["Commit", "Merge", "Pull request"]
+  },
+  {
+    "term": "Fetch",
+    "short": "Downloading new commits from a remote repository without changing your local files.",
+    "full": "git fetch checks what has changed on GitHub and downloads the history into your local repository, but leaves your working files untouched. It is safe to run anytime to see what teammates or maintainers have done before deciding to merge.",
+    "seeAlso": ["Pull", "Remote", "Upstream"]
+  },
+  {
+    "term": "Pull",
+    "short": "Downloading new commits from a remote repository and immediately merging them into your working files.",
+    "full": "git pull is shorthand for running git fetch followed by git merge. Unlike fetch, it actually updates your files on disk with the newest changes from the remote branch, which can create a merge conflict if you both edited the same lines.",
+    "seeAlso": ["Fetch", "Merge", "Merge conflict"]
   }
 ]
