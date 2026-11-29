@@ -445,6 +445,26 @@
   color: var(--c-text-muted);
 }
 
+.glossary-entry__see-also {
+  margin: var(--s-2) 0 0;
+  font-size: 0.9rem;
+  color: var(--c-text-muted);
+}
+
+.glossary-entry__see-also-label {
+  font-weight: 600;
+}
+
+.glossary-entry__see-also a {
+  color: var(--c-link);
+  text-decoration: underline;
+}
+
+.glossary-entry__see-also a:hover,
+.glossary-entry__see-also a:focus {
+  color: var(--c-link-hover);
+}
+
 /* ---------------------------------------------------------------------------
    FAQ
    Built on <details>/<summary> rather than a custom widget, so keyboard and
