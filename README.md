@@ -41,10 +41,20 @@ before; the issue list always shows what is available right now.
 ```bash
 git clone https://github.com/pushpam2404/open-source-launchpad.git
 cd open-source-launchpad
-python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. That is the entire setup.
+Start a local server based on your operating system:
+
+| Platform | Command | Notes |
+|---|---|---|
+| **macOS & Linux** | `python3 -m http.server 8000` | Preinstalled on most Unix environments |
+| **Windows** | `python -m http.server 8000`<br>or `py -3 -m http.server 8000` | Windows uses `python` or `py` rather than `python3` |
+| **No Python (Node.js)** | `npx serve .` | Works if you have npm installed |
+| **VS Code (No terminal)** | Right-click `index.html` → **Open with Live Server** | Requires the free **Live Server** extension |
+
+> **Windows tip:** If PowerShell blocks script execution with an execution policy error, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` or use the standard Command Prompt (`cmd.exe`).
+
+Open <http://localhost:8000> (or the port reported by your server). That is the entire setup.
 
 > **Why a server instead of double-clicking `index.html`?** Every page works
 > either way *except* the contributor wall, which reads a JSON file. Browsers
