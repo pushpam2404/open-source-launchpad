@@ -130,5 +130,17 @@
     "short": "The introductory document describing what a project is and how to use it.",
     "full": "A README is typically the first thing a visitor reads when landing on a project's repository. It explains what the software does, how to install and run it, and how to get started contributing.",
     "seeAlso": ["Fork", "Clone", "Issue"]
+  },
+  {
+    "term": "Draft pull request",
+    "short": "A pull request marked as a work-in-progress that cannot be merged yet.",
+    "full": "Opening a draft pull request early is warmly encouraged, not sloppy. It signals to maintainers that you are working on an issue, lets CI run checks on your code, and gives you a safe space to ask for feedback before everything is complete.",
+    "seeAlso": ["Pull request", "Review"]
+  },
+  {
+    "term": "LGTM",
+    "short": "Short for 'looks good to me', commonly used by maintainers to approve a change.",
+    "full": "When a reviewer or maintainer comments LGTM, it usually means they are satisfied with your code and are preparing to merge your pull request.",
+    "seeAlso": ["Review", "Maintainer", "Merge"]
   }
 ]
