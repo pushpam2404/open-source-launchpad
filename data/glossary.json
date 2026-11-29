@@ -118,5 +118,17 @@
     "short": "The waiting room where changes are prepared before being committed.",
     "full": "Also called the index, the staging area holds the exact changes you want to include in your next snapshot. Running git add moves changed files into the staging area so you can review them before running git commit.",
     "seeAlso": ["Commit", "Branch"]
+  },
+  {
+    "term": ".gitignore",
+    "short": "A file listing patterns that Git should deliberately ignore and not track.",
+    "full": "A .gitignore file tells Git which temporary, compiled, or sensitive files to skip. It is why compiled artifacts like __pycache__ or node_modules never show up in a clean pull request.",
+    "seeAlso": ["Commit", "Staging area"]
+  },
+  {
+    "term": "README",
+    "short": "The introductory document describing what a project is and how to use it.",
+    "full": "A README is typically the first thing a visitor reads when landing on a project's repository. It explains what the software does, how to install and run it, and how to get started contributing.",
+    "seeAlso": ["Fork", "Clone", "Issue"]
   }
 ]
