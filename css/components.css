@@ -409,9 +409,30 @@
   background: var(--c-surface);
 }
 
+.glossary-entry:target {
+  border-color: var(--c-link);
+  outline: 2px solid var(--c-link);
+  outline-offset: 2px;
+}
+
 .glossary-entry__term {
   margin: 0 0 var(--s-1);
   font-size: 1.05rem;
+}
+
+.glossary-entry__anchor {
+  color: var(--c-text-muted);
+  text-decoration: none;
+  margin-right: var(--s-2);
+  font-weight: normal;
+  opacity: 0.6;
+}
+
+.glossary-entry__anchor:hover,
+.glossary-entry__anchor:focus {
+  opacity: 1;
+  color: var(--c-link);
+  text-decoration: underline;
 }
 
 .glossary-entry__short {

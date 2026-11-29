@@ -21,13 +21,27 @@
       .replace(/'/g, "&#39;");
   }
 
+  function idFor(term) {
+    var slug = String(term || "")
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+    return "term-" + slug;
+  }
+
   function entryFor(item) {
-    var term = escapeHtml(item.term || "");
+    var rawTerm = item.term || "";
+    var id = idFor(rawTerm);
+    var term = escapeHtml(rawTerm);
     var short = escapeHtml(item.short || "");
     var full = escapeHtml(item.full || "");
 
-    var html = '<article class="glossary-entry">';
-    html += '<h3 class="glossary-entry__term">' + term + "</h3>";
+    var html = '<article class="glossary-entry" id="' + id + '">';
+    html += '<h3 class="glossary-entry__term">';
+    html += '<a class="glossary-entry__anchor" href="#' + id + '" aria-label="Link to definition of ' + term + '">#</a> ';
+    html += term + "</h3>";
     html += '<p class="glossary-entry__short">' + short + "</p>";
     if (full) {
       html += '<p class="glossary-entry__full">' + full + "</p>";
@@ -81,6 +95,16 @@
           return String(a.term).localeCompare(String(b.term));
         });
         render(everything, listEl, countEl);
+        if (window.location.hash) {
+          try {
+            var targetEl = document.querySelector(window.location.hash);
+            if (targetEl) {
+              targetEl.scrollIntoView();
+            }
+          } catch (e) {
+            // ignore invalid hash selector
+          }
+        }
       })
       .catch(function () {
         listEl.innerHTML =
