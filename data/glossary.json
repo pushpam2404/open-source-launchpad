@@ -82,5 +82,17 @@
     "short": "Somebody responsible for a project, who can merge changes.",
     "full": "Maintainers decide what goes in. They are usually volunteers, which is worth remembering when a reply takes a day or two.",
     "seeAlso": ["Review", "Merge"]
+  },
+  {
+    "term": "Rebase",
+    "short": "Moving your branch's changes onto the latest version of another branch.",
+    "full": "When other people have added new work to main while you were working, git rebase lifts your commits and replays them on top of the newest main. Maintainers often ask you to rebase so your pull request builds on current code and avoids merge conflicts.",
+    "seeAlso": ["Branch", "Main", "Merge conflict"]
+  },
+  {
+    "term": "Squash",
+    "short": "Combining several smaller commits into one clean commit before merging.",
+    "full": "When you are fixing typos or responding to review comments, you might end up with many small commits like 'fix typo' or 'update tests'. Squashing rolls all those changes into a single tidy commit so the project's history stays neat and easy to follow.",
+    "seeAlso": ["Commit", "Merge", "Pull request"]
   }
 ]
