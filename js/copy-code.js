@@ -23,20 +23,35 @@
       button.setAttribute("aria-label", "Copy this code to the clipboard");
       wrap.appendChild(button);
 
+      var resetTimer = null;
+
       button.addEventListener("click", function () {
         var text = code.textContent;
 
         function done() {
+          if (resetTimer) {
+            clearTimeout(resetTimer);
+            resetTimer = null;
+          }
           button.textContent = "Copied";
           button.classList.add("copy-btn--done");
-          setTimeout(function () {
+          resetTimer = setTimeout(function () {
             button.textContent = "Copy";
             button.classList.remove("copy-btn--done");
+            resetTimer = null;
           }, 1600);
         }
 
         function failed() {
+          if (resetTimer) {
+            clearTimeout(resetTimer);
+            resetTimer = null;
+          }
           button.textContent = "Press Ctrl+C";
+          resetTimer = setTimeout(function () {
+            button.textContent = "Copy";
+            resetTimer = null;
+          }, 2000);
         }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
