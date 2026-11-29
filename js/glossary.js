@@ -94,6 +94,40 @@
     var clearEl = document.getElementById("glossary-clear");
     var everything = [];
 
+    // Separate immediate visual count update from screen reader announcement.
+    // countEl is marked aria-hidden so keystroke changes do not spam screen readers.
+    // A companion live region announces the count only after typing pauses.
+    var liveCountEl = null;
+    if (countEl) {
+      countEl.removeAttribute("aria-live");
+      countEl.setAttribute("aria-hidden", "true");
+
+      liveCountEl = document.createElement("span");
+      liveCountEl.className = "visually-hidden";
+      liveCountEl.setAttribute("aria-live", "polite");
+      liveCountEl.setAttribute("aria-atomic", "true");
+      countEl.parentNode.insertBefore(liveCountEl, countEl.nextSibling);
+    }
+
+    var announceTimer = null;
+    function announceCount(count, immediate) {
+      if (!liveCountEl) return;
+      if (announceTimer) {
+        clearTimeout(announceTimer);
+        announceTimer = null;
+      }
+      var text = count + (count === 1 ? " term" : " terms");
+      if (immediate) {
+        liveCountEl.textContent = text;
+      } else {
+        // 400ms debounce gives a comfortable typing cadence without backlog
+        announceTimer = setTimeout(function () {
+          liveCountEl.textContent = text;
+          announceTimer = null;
+        }, 400);
+      }
+    }
+
     fetch(DATA_URL)
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -105,6 +139,7 @@
           return String(a.term).localeCompare(String(b.term));
         });
         render(everything, listEl, countEl);
+        announceCount(everything.length, true);
         if (window.location.hash) {
           try {
             var targetEl = document.querySelector(window.location.hash);
@@ -127,27 +162,27 @@
           "</li>";
       });
 
-    function applyFilter() {
+    function applyFilter(immediate) {
       if (!searchEl) return;
       var query = searchEl.value.trim().toLowerCase();
       if (clearEl) {
         clearEl.hidden = searchEl.value.length === 0;
       }
-      render(
-        everything.filter(function (item) {
-          return matches(item, query);
-        }),
-        listEl,
-        countEl
-      );
+      var filtered = everything.filter(function (item) {
+        return matches(item, query);
+      });
+      render(filtered, listEl, countEl);
+      announceCount(filtered.length, immediate);
     }
 
     if (searchEl) {
-      searchEl.addEventListener("input", applyFilter);
+      searchEl.addEventListener("input", function () {
+        applyFilter(false);
+      });
       searchEl.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && searchEl.value) {
           searchEl.value = "";
-          applyFilter();
+          applyFilter(true);
           e.preventDefault();
         }
       });
@@ -157,7 +192,7 @@
       clearEl.addEventListener("click", function () {
         if (searchEl) {
           searchEl.value = "";
-          applyFilter();
+          applyFilter(true);
           searchEl.focus();
         }
       });
