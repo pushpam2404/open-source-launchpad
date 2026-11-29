@@ -20,8 +20,7 @@ dependencies. Python 3 is used only by one helper script, and only in CI.
 
 ## Setting up locally
 
-**You will need:** Git, a text editor, and Python 3 (which macOS and Linux
-already have, and which you may already have on Windows).
+**You will need:** Git, a text editor, and a way to serve static files (Python or Node.js).
 
 ```bash
 # 1. Fork this repo on GitHub (button at the top right), then:
@@ -30,12 +29,22 @@ cd open-source-launchpad
 
 # 2. Point at the original repo so you can stay up to date
 git remote add upstream https://github.com/pushpam2404/open-source-launchpad.git
-
-# 3. Start a local server
-python3 -m http.server 8000
-
-# 4. Open http://localhost:8000
 ```
+
+### 3. Start a local server
+
+Choose the command for your operating system:
+
+| Platform | Command | Notes |
+|---|---|---|
+| **macOS & Linux** | `python3 -m http.server 8000` | Preinstalled on most Unix distributions |
+| **Windows** | `python -m http.server 8000`<br>or `py -3 -m http.server 8000` | The Windows Python launcher uses `py` or `python` |
+| **No Python (Node.js)** | `npx serve .` | Works if you have npm/Node.js installed |
+| **VS Code (GUI)** | Right-click `index.html` → **Open with Live Server** | Requires the free **Live Server** extension |
+
+> **Windows tip:** If PowerShell blocks script execution (`running scripts is disabled on this system`), run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` or run commands from the standard Command Prompt (`cmd.exe`).
+
+### 4. Open http://localhost:8000 (or the port shown by your server)
 
 Edit a file, save, refresh the browser. That is the whole loop.
 
