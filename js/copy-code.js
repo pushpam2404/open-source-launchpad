@@ -7,6 +7,20 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var blocks = document.querySelectorAll("pre > code");
+    if (!blocks.length) return;
+
+    var liveRegion = document.createElement("div");
+    liveRegion.className = "visually-hidden";
+    liveRegion.setAttribute("aria-live", "polite");
+    liveRegion.setAttribute("aria-atomic", "true");
+    document.body.appendChild(liveRegion);
+
+    function announce(message) {
+      liveRegion.textContent = "";
+      setTimeout(function () {
+        liveRegion.textContent = message;
+      }, 50);
+    }
 
     Array.prototype.forEach.call(blocks, function (code) {
       var pre = code.parentNode;
@@ -35,6 +49,7 @@
           }
           button.textContent = "Copied";
           button.classList.add("copy-btn--done");
+          announce("Code copied to clipboard");
           resetTimer = setTimeout(function () {
             button.textContent = "Copy";
             button.classList.remove("copy-btn--done");
@@ -48,6 +63,7 @@
             resetTimer = null;
           }
           button.textContent = "Press Ctrl+C";
+          announce("Copy failed. Press Ctrl+C to copy");
           resetTimer = setTimeout(function () {
             button.textContent = "Copy";
             resetTimer = null;
