@@ -53,7 +53,7 @@
 
   <h2>Tell Git who you are</h2>
   <p>Do this once, ever. Git stamps your name on every commit you make.</p>
-  <pre><code>git config --global user.name "Your Name"
+  <pre><code class="language-bash">git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"</code></pre>
   <p class="muted">Use the same email as your GitHub account, or your commits
   will not be linked to your profile.</p>
@@ -66,12 +66,12 @@ git config --global user.email "your-email@example.com"</code></pre>
 
   <h2>2. Clone your fork</h2>
   <p>Cloning downloads your fork onto your computer.</p>
-  <pre><code>git clone https://github.com/YOUR-USERNAME/project-name.git
+  <pre><code class="language-bash">git clone https://github.com/YOUR-USERNAME/project-name.git
 cd project-name</code></pre>
 
   <h3>Add the original as "upstream"</h3>
   <p>This lets you pull in changes other people have made since you forked.</p>
-  <pre><code>git remote add upstream https://github.com/ORIGINAL-OWNER/project-name.git
+  <pre><code class="language-bash">git remote add upstream https://github.com/ORIGINAL-OWNER/project-name.git
 git remote -v</code></pre>
   <p>You should see <code>origin</code> (your fork) and <code>upstream</code>
   (the original).</p>
@@ -79,7 +79,7 @@ git remote -v</code></pre>
   <h2>3. Make a branch</h2>
   <p>Never work directly on <code>main</code>. A branch keeps your change
   separate and makes it easy to work on more than one thing.</p>
-  <pre><code>git checkout -b feat/add-my-name</code></pre>
+  <pre><code class="language-bash">git checkout -b feat/add-my-name</code></pre>
 
   <h3>Naming your branch</h3>
   <table>
@@ -95,14 +95,14 @@ git remote -v</code></pre>
 
   <h2>4. Make your change</h2>
   <p>Edit the file in whatever editor you like. Then see what Git noticed:</p>
-  <pre><code>git status
+  <pre><code class="language-bash">git status
 git diff</code></pre>
   <p><code>git status</code> lists which files changed.
   <code>git diff</code> shows exactly what changed inside them.</p>
 
   <h2>5. Commit</h2>
   <p>A commit is a saved snapshot with a message explaining why.</p>
-  <pre><code>git add contributors/your-username.json
+  <pre><code class="language-bash">git add contributors/your-username.json
 git commit -m "feat: add your-username to the contributor wall"</code></pre>
 
   <div class="callout callout--warn">
@@ -113,7 +113,7 @@ git commit -m "feat: add your-username to the contributor wall"</code></pre>
   </div>
 
   <h3>Writing a good commit message</h3>
-  <pre><code>fix: footer link pointed at the wrong page
+  <pre><code class="language-plaintext">fix: footer link pointed at the wrong page
 
 The footer link pointed at a page that no longer exists.
 Updated it to the current one.
@@ -124,7 +124,7 @@ Closes #42</code></pre>
   <code>test</code>, <code>ci</code>, <code>chore</code>.</p>
 
   <h2>6. Push</h2>
-  <pre><code>git push origin feat/add-my-name</code></pre>
+  <pre><code class="language-bash">git push origin feat/add-my-name</code></pre>
   <p>Your branch is now on GitHub, in your fork.</p>
 
   <h2>7. Open the pull request</h2>
@@ -138,40 +138,40 @@ Closes #42</code></pre>
 
   <h2>Keeping your fork up to date</h2>
   <p>Before starting anything new, pull in what has changed:</p>
-  <pre><code>git checkout main
+  <pre><code class="language-bash">git checkout main
 git pull upstream main
 git push origin main</code></pre>
 
   <h2>When something goes wrong</h2>
 
   <h3>I committed to main by mistake</h3>
-  <pre><code>git branch feat/my-work
+  <pre><code class="language-bash">git branch feat/my-work
 git reset --hard upstream/main
 git checkout feat/my-work</code></pre>
   <p>Your work is safe on the new branch.</p>
 
   <h3>I need to undo my last commit but keep the changes</h3>
-  <pre><code>git reset --soft HEAD~1</code></pre>
+  <pre><code class="language-bash">git reset --soft HEAD~1</code></pre>
 
   <h3>I want to throw away my changes to a file</h3>
-  <pre><code>git restore path/to/file</code></pre>
+  <pre><code class="language-bash">git restore path/to/file</code></pre>
   <p class="muted">This cannot be undone. Be sure.</p>
 
   <h3>Git says I have a merge conflict</h3>
   <p>Two people changed the same lines. Git marks the spot in the file:</p>
-  <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+  <pre><code class="language-diff">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 your version
 =======
 their version
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; upstream/main</code></pre>
   <p>Edit the file so it reads how it should, delete all three marker lines,
   then:</p>
-  <pre><code>git add the-file
+  <pre><code class="language-bash">git add the-file
 git commit</code></pre>
 
   <h3>I am completely lost</h3>
   <p>Two commands that tell you where you are:</p>
-  <pre><code>git status
+  <pre><code class="language-bash">git status
 git log --oneline -10</code></pre>
   <p>And if you would rather have a person: come to a
   <strong>PR Debug Clinic</strong>, Monday 12 or Wednesday 21 October. Station A

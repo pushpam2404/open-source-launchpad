@@ -87,7 +87,7 @@
   <ol class="steps">
     <li>
       <h3>Fork and clone the repository</h3>
-      <pre><code>git clone https://github.com/YOUR-USERNAME/open-source-launchpad.git
+      <pre><code class="language-bash">git clone https://github.com/YOUR-USERNAME/open-source-launchpad.git
 cd open-source-launchpad
 git checkout -b feat/add-YOUR-USERNAME</code></pre>
     </li>
@@ -96,11 +96,11 @@ git checkout -b feat/add-YOUR-USERNAME</code></pre>
       <p>Copy <code>contributors/_TEMPLATE.json</code> to
       <code>contributors/your-github-username.json</code>. Use your real GitHub
       username as the filename, all lowercase.</p>
-      <pre><code>cp contributors/_TEMPLATE.json contributors/your-username.json</code></pre>
+      <pre><code class="language-bash">cp contributors/_TEMPLATE.json contributors/your-username.json</code></pre>
     </li>
     <li>
       <h3>Fill it in</h3>
-      <pre><code>{
+      <pre><code class="language-json">{
   "github": "your-username",
   "name": "Your Name",
   "quote": "One line about you, or why you are here.",
@@ -115,13 +115,13 @@ git checkout -b feat/add-YOUR-USERNAME</code></pre>
       <h3>Check your JSON is valid</h3>
       <p>A single missing comma breaks the file, and CI will catch it. Check
       first:</p>
-      <pre><code>python3 -m json.tool contributors/your-username.json</code></pre>
+      <pre><code class="language-bash">python3 -m json.tool contributors/your-username.json</code></pre>
       <p>If it prints your file back, it is valid. If it prints an error, it
       tells you which line.</p>
     </li>
     <li>
       <h3>Commit and push</h3>
-      <pre><code>git add contributors/your-username.json
+      <pre><code class="language-bash">git add contributors/your-username.json
 git commit -m "feat: add your-username to the contributor wall"
 git push origin feat/add-YOUR-USERNAME</code></pre>
     </li>
