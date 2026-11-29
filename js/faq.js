@@ -49,5 +49,30 @@
         item.open = false;
       });
     });
+
+    function handleHash() {
+      var hash = window.location.hash;
+      if (!hash || hash.length <= 1) {
+        return;
+      }
+      try {
+        var target = document.querySelector(hash);
+        if (target && target.tagName && target.tagName.toLowerCase() === "details") {
+          target.open = true;
+          target.scrollIntoView();
+          var summary = target.querySelector("summary");
+          if (summary) {
+            summary.focus();
+          } else {
+            target.focus();
+          }
+        }
+      } catch (e) {
+        // Ignore invalid selectors
+      }
+    }
+
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
   });
 })();
