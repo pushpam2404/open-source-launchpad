@@ -1,8 +1,12 @@
 /**
- * Adds "Expand all" and "Collapse all" controls to the FAQ page.
+ * FAQ page enhancements.
  *
- * Controls are created and injected dynamically so that if JavaScript is
- * disabled, the buttons do not appear at all.
+ * 1. "Expand all" / "Collapse all" controls.
+ * 2. Hash-based deep linking to individual questions.
+ * 3. Live search/filter across both question and answer text.
+ *
+ * The search box is hidden by default (via the `hidden` attribute) so that
+ * users without JavaScript see all questions without a non-functional input.
  */
 (function () {
   "use strict";
@@ -12,6 +16,8 @@
     if (!items.length) {
       return;
     }
+
+    /* ---- Expand / Collapse all ---- */
 
     var firstHeading = document.querySelector("main h2");
     if (!firstHeading) {
@@ -40,7 +46,7 @@
 
     expandBtn.addEventListener("click", function () {
       Array.prototype.forEach.call(items, function (item) {
-        item.open = true;
+        if (!item.hidden) item.open = true;
       });
     });
 
@@ -49,6 +55,8 @@
         item.open = false;
       });
     });
+
+    /* ---- Hash deep-linking ---- */
 
     function handleHash() {
       var hash = window.location.hash;
@@ -74,5 +82,121 @@
 
     handleHash();
     window.addEventListener("hashchange", handleHash);
+
+    /* ---- Search / Filter ---- */
+
+    var searchWrap = document.getElementById("faq-search-controls");
+    var searchEl = document.getElementById("faq-search");
+    var clearEl = document.getElementById("faq-clear");
+    var countEl = document.getElementById("faq-count");
+    var liveEl = document.getElementById("faq-live");
+    var noResultsEl = document.getElementById("faq-no-results");
+
+    // Section headings (h2s) that group the FAQ items
+    var headings = document.querySelectorAll("main h2");
+
+    if (!searchEl || !searchWrap) return;
+
+    // Show the search controls (hidden by default for no-JS)
+    searchWrap.hidden = false;
+
+    // Build initial count
+    var totalCount = items.length;
+    if (countEl) {
+      countEl.textContent = totalCount + (totalCount === 1 ? " question" : " questions");
+    }
+
+    var announceTimer = null;
+    function announceCount(count, immediate) {
+      if (!liveEl) return;
+      if (announceTimer) {
+        clearTimeout(announceTimer);
+        announceTimer = null;
+      }
+      var text = count + (count === 1 ? " question" : " questions");
+      if (immediate) {
+        liveEl.textContent = text;
+      } else {
+        announceTimer = setTimeout(function () {
+          liveEl.textContent = text;
+          announceTimer = null;
+        }, 400);
+      }
+    }
+
+    function getTextContent(el) {
+      return (el.textContent || el.innerText || "").toLowerCase();
+    }
+
+    function applyFilter(immediate) {
+      var query = searchEl.value.trim().toLowerCase();
+      if (clearEl) {
+        clearEl.hidden = searchEl.value.length === 0;
+      }
+
+      var visibleCount = 0;
+
+      Array.prototype.forEach.call(items, function (item) {
+        var summary = item.querySelector("summary");
+        var questionText = summary ? getTextContent(summary) : "";
+        var answerText = getTextContent(item);
+
+        if (!query || questionText.indexOf(query) !== -1 || answerText.indexOf(query) !== -1) {
+          item.hidden = false;
+          visibleCount++;
+        } else {
+          item.hidden = true;
+        }
+      });
+
+      // Show/hide section headings that have no visible items after them
+      Array.prototype.forEach.call(headings, function (heading) {
+        var next = heading.nextElementSibling;
+        var hasVisible = false;
+        while (next && next.tagName && next.tagName.toLowerCase() !== "h2") {
+          if (next.classList.contains("faq-item") && !next.hidden) {
+            hasVisible = true;
+            break;
+          }
+          next = next.nextElementSibling;
+        }
+        heading.hidden = !hasVisible && !!query;
+      });
+
+      // No-results message
+      if (noResultsEl) {
+        noResultsEl.hidden = visibleCount > 0 || !query;
+      }
+
+      // Update count
+      if (countEl) {
+        countEl.textContent = visibleCount + (visibleCount === 1 ? " question" : " questions");
+      }
+
+      announceCount(visibleCount, immediate);
+    }
+
+    searchEl.addEventListener("input", function () {
+      applyFilter(false);
+    });
+
+    searchEl.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && searchEl.value) {
+        searchEl.value = "";
+        applyFilter(true);
+        e.preventDefault();
+      }
+    });
+
+    if (clearEl) {
+      clearEl.addEventListener("click", function () {
+        searchEl.value = "";
+        applyFilter(true);
+        searchEl.focus();
+      });
+    }
+
+    // Show initial count
+    announceCount(totalCount, true);
   });
 })();
