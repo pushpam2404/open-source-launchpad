@@ -8,16 +8,7 @@
 (function () {
   "use strict";
 
-  var INDEX_URL = "contributors/index.json";
-
-  function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+  var escapeHtml = window.LaunchpadList.escapeHtml;
 
   function cardFor(person) {
     var handle = escapeHtml(person.github || "");
@@ -65,31 +56,13 @@
     return html;
   }
 
-  function render(people, listEl, countEl) {
-    if (!people.length) {
-      listEl.innerHTML =
-        '<li class="wall-empty">No contributors match that search.</li>';
-    } else {
-      listEl.innerHTML = people
-        .map(function (person) {
-          return "<li>" + cardFor(person) + "</li>";
-        })
-        .join("");
-    }
-
-    if (countEl) {
-      countEl.textContent =
-        people.length + (people.length === 1 ? " contributor" : " contributors");
-    }
-  }
-
   function matches(person, query) {
     if (!query) return true;
     var haystack = [
       person.name,
       person.github,
       person.quote,
-      (person.interests || []).join(" "),
+      (person.interests || []).join(" ")
     ]
       .join(" ")
       .toLowerCase();
@@ -97,104 +70,28 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var listEl = document.getElementById("wall");
-    if (!listEl) return;
-
-    var countEl = document.getElementById("wall-count");
-    var searchEl = document.getElementById("wall-search");
-    var clearEl = document.getElementById("wall-clear");
-    var everyone = [];
-
-    // Separate immediate visual count update from screen reader announcement.
-    // countEl is marked aria-hidden so keystroke changes do not spam screen readers.
-    // A companion live region announces the count only after typing pauses.
-    var liveCountEl = null;
-    if (countEl) {
-      countEl.removeAttribute("aria-live");
-      countEl.setAttribute("aria-hidden", "true");
-
-      liveCountEl = document.createElement("span");
-      liveCountEl.className = "visually-hidden";
-      liveCountEl.setAttribute("aria-live", "polite");
-      liveCountEl.setAttribute("aria-atomic", "true");
-      countEl.parentNode.insertBefore(liveCountEl, countEl.nextSibling);
-    }
-
-    var announceTimer = null;
-    function announceCount(count, immediate) {
-      if (!liveCountEl) return;
-      if (announceTimer) {
-        clearTimeout(announceTimer);
-        announceTimer = null;
+    window.LaunchpadList.init({
+      listId: "wall",
+      countId: "wall-count",
+      searchId: "wall-search",
+      clearId: "wall-clear",
+      dataUrl: "contributors/index.json",
+      singularLabel: "contributor",
+      pluralLabel: "contributors",
+      emptyMessage: "No one matches that search.",
+      errorHtml:
+        "Could not load the contributor list.<br>" +
+        "If you opened this file directly from your computer, your browser " +
+        "blocks reading local files. Run <code>python3 -m http.server</code> " +
+        "in the project folder and open <code>http://localhost:8000</code> " +
+        "instead.",
+      renderItem: cardFor,
+      matches: matches,
+      sortFn: function (a, b) {
+        return String(a.name || a.github).localeCompare(
+          String(b.name || b.github)
+        );
       }
-      var text = count + (count === 1 ? " contributor" : " contributors");
-      if (immediate) {
-        liveCountEl.textContent = text;
-      } else {
-        announceTimer = setTimeout(function () {
-          liveCountEl.textContent = text;
-          announceTimer = null;
-        }, 400);
-      }
-    }
-
-    fetch(INDEX_URL)
-      .then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.json();
-      })
-      .then(function (data) {
-        everyone = Array.isArray(data) ? data : data.contributors || [];
-        everyone.sort(function (a, b) {
-          return String(a.github || "").localeCompare(String(b.github || ""));
-        });
-        render(everyone, listEl, countEl);
-        announceCount(everyone.length, true);
-      })
-      .catch(function () {
-        listEl.innerHTML =
-          '<li class="wall-empty">' +
-          "Could not load the contributor list.<br>" +
-          "If you are opening this file directly from your computer, your browser " +
-          "blocks reading local files. Run <code>python3 -m http.server</code> in " +
-          "the project folder and open <code>http://localhost:8000</code> instead." +
-          "</li>";
-      });
-
-    function applyFilter(immediate) {
-      if (!searchEl) return;
-      var query = searchEl.value.trim().toLowerCase();
-      if (clearEl) {
-        clearEl.hidden = searchEl.value.length === 0;
-      }
-      var filtered = everyone.filter(function (person) {
-        return matches(person, query);
-      });
-      render(filtered, listEl, countEl);
-      announceCount(filtered.length, immediate);
-    }
-
-    if (searchEl) {
-      searchEl.addEventListener("input", function () {
-        applyFilter(false);
-      });
-      searchEl.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && searchEl.value) {
-          searchEl.value = "";
-          applyFilter(true);
-          e.preventDefault();
-        }
-      });
-    }
-
-    if (clearEl) {
-      clearEl.addEventListener("click", function () {
-        if (searchEl) {
-          searchEl.value = "";
-          applyFilter(true);
-          searchEl.focus();
-        }
-      });
-    }
+    });
   });
 })();
