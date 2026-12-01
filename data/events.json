@@ -1,0 +1,42 @@
+[
+  {
+    "date": "Mon, Oct 5",
+    "event": "Open Source Kickoff & Live PR Lab",
+    "audience": "Complete beginners"
+  },
+  {
+    "date": "Wed, Oct 7",
+    "event": "Agentic AI & MCP Build Sprint",
+    "audience": "Python, some experience"
+  },
+  {
+    "date": "Mon, Oct 12",
+    "event": "PR Debug Clinic #1",
+    "audience": "Anyone who is stuck"
+  },
+  {
+    "date": "Wed, Oct 14",
+    "event": "Fullstack Web & API Sprint",
+    "audience": "Web developers"
+  },
+  {
+    "date": "Fri, Oct 17",
+    "event": "Community Hack Day",
+    "audience": "Everyone, in pairs"
+  },
+  {
+    "date": "Wed, Oct 21",
+    "event": "PR Debug Clinic #2",
+    "audience": "Anyone who is stuck"
+  },
+  {
+    "date": "Thu, Oct 22",
+    "event": "Secure Code & Threat Modeling Lab",
+    "audience": "Security-curious"
+  },
+  {
+    "date": "Fri, Oct 23",
+    "event": "Demo Day & Contributor Awards",
+    "audience": "Everyone"
+  }
+]
