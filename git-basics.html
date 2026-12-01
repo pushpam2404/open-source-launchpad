@@ -52,7 +52,7 @@
   </div>
 
   <h2>Tell Git who you are</h2>
-  <p>Do this once, ever. Git stamps your name on every commit you make.</p>
+  <p>Do this once, ever. Git stamps your name on every <a href="glossary.html#term-commit">commit</a> you make.</p>
   <pre><code class="language-bash">git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"</code></pre>
   <p class="muted">Use the same email as your GitHub account, or your commits
@@ -62,22 +62,22 @@ git config --global user.email "your-email@example.com"</code></pre>
   <p>On the project's GitHub page, click <strong>Fork</strong> in the top right.
   You now have your own copy at
   <code>github.com/YOUR-USERNAME/project-name</code>.</p>
-  <p>You can do anything you like to your fork. The original is untouched.</p>
+  <p>You can do anything you like to your <a href="glossary.html#term-fork">fork</a>. The original is untouched.</p>
 
   <h2>2. Clone your fork</h2>
-  <p>Cloning downloads your fork onto your computer.</p>
+  <p><a href="glossary.html#term-clone">Cloning</a> downloads your fork onto your computer.</p>
   <pre><code class="language-bash">git clone https://github.com/YOUR-USERNAME/project-name.git
 cd project-name</code></pre>
 
   <h3>Add the original as "upstream"</h3>
-  <p>This lets you pull in changes other people have made since you forked.</p>
+  <p>This lets you <a href="glossary.html#term-pull">pull</a> in changes other people have made since you forked.</p>
   <pre><code class="language-bash">git remote add upstream https://github.com/ORIGINAL-OWNER/project-name.git
 git remote -v</code></pre>
-  <p>You should see <code>origin</code> (your fork) and <code>upstream</code>
+  <p>You should see <code>origin</code> (your fork) and <a href="glossary.html#term-upstream"><code>upstream</code></a>
   (the original).</p>
 
   <h2>3. Make a branch</h2>
-  <p>Never work directly on <code>main</code>. A branch keeps your change
+  <p>Never work directly on <code>main</code>. A <a href="glossary.html#term-branch">branch</a> keeps your change
   separate and makes it easy to work on more than one thing.</p>
   <pre><code class="language-bash">git checkout -b feat/add-my-name</code></pre>
 
@@ -132,7 +132,7 @@ Closes #42</code></pre>
   <strong>"Compare &amp; pull request"</strong> button. Click it, fill in the
   template, and make sure your description contains
   <code>Closes #&lt;issue-number&gt;</code>.</p>
-  <p>Then wait. A maintainer replies within 48 hours.</p>
+  <p>Then wait. A <a href="glossary.html#term-maintainer">maintainer</a> replies within 48 hours.</p>
 
   <hr>
 
@@ -157,7 +157,7 @@ git checkout feat/my-work</code></pre>
   <pre><code class="language-bash">git restore path/to/file</code></pre>
   <p class="muted">This cannot be undone. Be sure.</p>
 
-  <h3>Git says I have a merge conflict</h3>
+  <h3>Git says I have a <a href="glossary.html#term-merge-conflict">merge conflict</a></h3>
   <p>Two people changed the same lines. Git marks the spot in the file:</p>
   <pre><code class="language-diff">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 your version
