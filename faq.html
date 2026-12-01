@@ -42,6 +42,20 @@
     Including the ones that feel too basic to say out loud. They are not.
   </p>
 
+  <div class="wall-controls faq-search-controls" id="faq-search-controls" hidden>
+    <label class="visually-hidden" for="faq-search">Search the FAQ</label>
+    <div class="wall-search-wrap">
+      <input class="wall-search" id="faq-search" type="search"
+             placeholder="Search for a question…"
+             autocomplete="off">
+      <button type="button" class="wall-search-clear" id="faq-clear" aria-label="Clear search" hidden><span aria-hidden="true">&times;</span></button>
+    </div>
+    <span class="wall-count" id="faq-count" aria-hidden="true"></span>
+    <span class="visually-hidden" id="faq-live" aria-live="polite" aria-atomic="true"></span>
+  </div>
+
+  <p class="faq-no-results wall-empty" id="faq-no-results" hidden>No questions match that search.</p>
+
   <h2>Before you start</h2>
 
   <details class="faq-item" id="q-good-enough">
