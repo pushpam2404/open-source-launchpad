@@ -1,9 +1,9 @@
 /**
  * The contributor wall.
  *
- * Reads contributors/index.json, which is rebuilt automatically by a GitHub
- * Action every time a contributor file is merged. Nobody edits index.json by
- * hand — see scripts/build_contributors.py.
+ * Reads contributors/index.json, which the Pages deploy rebuilds from the
+ * individual contributor files. Nobody edits index.json by hand — see
+ * scripts/build_contributors.py.
  */
 (function () {
   "use strict";

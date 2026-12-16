@@ -26,7 +26,7 @@ git commit -m "feat: add your-username to the contributor wall"
 ## Rules
 
 - **One file per person**, named `<your-github-username>.json`
-- **Do not touch `index.json`** — a GitHub Action regenerates it on every merge
+- **Do not touch `index.json`** — the Pages deploy regenerates it from these files
 - **Do not edit someone else's file**
 - Keep it appropriate. The Code of Conduct applies here like anywhere else
 
