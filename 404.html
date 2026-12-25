@@ -66,7 +66,7 @@
   <div class="callout callout--tip">
     <p class="callout__title">Found a broken link on our site?</p>
     <p>That is a genuine bug and fixing it is a genuine contribution.
-    <a href="https://github.com/pushpam2404/open-source-launchpad/issues/new?template=bug_report.yml">Open an issue</a>
+    <a id="report-link" href="https://github.com/pushpam2404/open-source-launchpad/issues/new?template=bug_report.yml">Open an issue</a>
     telling us which page you came from, or fix it yourself and open a pull
     request.</p>
   </div>
@@ -117,6 +117,30 @@
 </footer>
 
 <script src="js/copy-code.js"></script>
+
+<script>
+(function () {
+  "use strict";
+
+  // Keep the plain link for local files and leave query strings out of public reports.
+  if (!/^https?:$/.test(window.location.protocol)) return;
+
+  var link = document.getElementById("report-link");
+  var path = window.location.pathname;
+  var report = "Missing page: " + window.location.origin + path;
+  if (document.referrer) {
+    var from = new URL(document.referrer);
+    if (from.protocol === "https:" || from.protocol === "http:") {
+      report += "\nLinked from: " + from.origin + from.pathname;
+    }
+  }
+
+  // The bug report form calls its "What happened?" field "what".
+  var details = encodeURIComponent(report);
+  link.href += "&title=" + encodeURIComponent("[Bug] Broken link: " + path.slice(0, 200))
+    + "&what=" + details + "&body=" + details;
+})();
+</script>
 
 </body>
 </html>
